@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – GreenScape</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="user-sign-in.html" class="logo">
+      <div class="logo-icon">
+        <img src="images/logo-icon.png" alt="Logo" />
+      </div>
+      <span class="logo-name">GreenScape</span>
+    </a>
+    <div class="nav-links">
+      <a href="recommendations-signin.html" class="nav-link">Recommendations</a>
+      <a href="dashboard.html"       class="nav-link active">Dashboard</a>
+      <a href="user-sign-in.html#about"     class="nav-link">About</a>
+      <a href="feedback-signin.html"        class="nav-link">Feedback</a>
+      <a href="profile.html" class="avatar" title="My profile">R</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-page">
+    <div class="container">
+
+      <!-- Welcome banner -->
+      <div class="welcome-banner">
+        <div>
+          <h1>Welcome back, Rujal! 🌿</h1>
+          <p>Ready to find your next perfect plant? Your space is looking greener every day.</p>
+        </div>
+        <a href="query-sign-in.html" class="btn btn-green btn-md">Get New Recommendations</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Plants Saved</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Searches Run</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Plants in Collection</div>
+        </div>
+      </div>
+
+      <!-- Recent recommendations -->
+      <div class="section-row">
+        <h2>Recent Recommendations</h2>
+        <a href="recommendations-signin.html" class="btn btn-dark btn-sm">View All</a>
+      </div>
+      <div class="recs-grid" style="margin-bottom:48px">
+
+        <div class="card plant-card">
+          <div class="plant-card-img grad-1" style="height:160px">🌿</div>
+          <div class="plant-card-body">
+            <div class="plant-card-top">
+              <h3 style="font-size:16px">Monstera Deliciosa</h3>
+              <span class="match-badge">98%</span>
+            </div>
+            <div class="plant-tags" style="margin-bottom:12px"><span class="plant-tag">Low Care</span></div>
+            <button class="btn btn-green btn-sm btn-full">View Details</button>
+          </div>
+        </div>
+
+        <div class="card plant-card">
+          <div class="plant-card-img grad-2" style="height:160px">🌵</div>
+          <div class="plant-card-body">
+            <div class="plant-card-top">
+              <h3 style="font-size:16px">Snake Plant</h3>
+              <span class="match-badge">95%</span>
+            </div>
+            <div class="plant-tags" style="margin-bottom:12px"><span class="plant-tag">Very Low Care</span></div>
+            <button class="btn btn-green btn-sm btn-full">View Details</button>
+          </div>
+        </div>
+
+        <div class="card plant-card">
+          <div class="plant-card-img grad-3" style="height:160px">🌱</div>
+          <div class="plant-card-body">
+            <div class="plant-card-top">
+              <h3 style="font-size:16px">ZZ Plant</h3>
+              <span class="match-badge">92%</span>
+            </div>
+            <div class="plant-tags" style="margin-bottom:12px"><span class="plant-tag">Low Care</span></div>
+            <button class="btn btn-green btn-sm btn-full">View Details</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Highlights -->
+      <div class="features-grid">
+        <div class="card feature-card">
+          <div class="icon-box">
+            <img src="images/light.png" alt="" />
+          </div>
+          <h3>Light Conditions</h3>
+          <p>Update your light preferences to refine your recommendations.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="icon-box">
+            <img src="images/care-image.png" alt="" />
+          </div>
+          <h3>Care Level</h3>
+          <p>Adjust how much time you can dedicate to plant care this season.</p>
+        </div>
+        <div class="card feature-card">
+          <div class="icon-box">
+            <img src="images/air quality.png" alt="" />
+          </div>
+          <h3>Air Quality</h3>
+          <p>Prioritize air-purifying plants for a healthier indoor space.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

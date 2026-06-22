@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – GreenScape</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="auth-page">
+
+    <!-- Logo mark -->
+    <div class="auth-logo">
+      <img src="images/logo-icon.png" alt="" />
+    </div>
+
+    <!-- Heading -->
+    <div class="auth-heading">
+      <h1>Join GreenScape</h1>
+      <p>Create your account to start your plant journey</p>
+    </div>
+
+    <!-- Card -->
+    <div class="card auth-card signin-form">
+      <form class="form" id="signin-form" onsubmit="return false">
+
+        <!-- Full name -->
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name</label>
+          <div class="input-wrap">
+            <img src="images/name.png" alt="" class="input-icon" />
+            <input id="name" type="text" class="form-input" placeholder="Your Name" />
+          </div>
+        </div>
+
+        <!--Email-->
+        <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <div class="input-wrap">
+                <img src="images/email.png" alt="" class="input-icon" />
+                <input id="email" type="email" class="form-input" placeholder="Enter your email address" />
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <img src="images/password.png" alt="" class="input-icon" />
+            <input id="password" type="password" class="form-input" placeholder="Create your password" autocomplete="current-password" style="padding-right:40px" />
+            <button type="button" class="input-icon-r toggle-pw" aria-label="Toggle password">👁</button>
+          </div>
+        </div>
+
+        <!--confirm password-->
+         <div class="form-group">
+          <label class="form-label" for="confirm-password">Confirm Password</label>
+          <div class="input-wrap">
+            <img src="images/password.png" alt="" class="input-icon" />
+            <input id="confirm-password" type="password" class="form-input" placeholder="Confirm your password" autocomplete="current-password" style="padding-right:40px" />
+            <button type="button" class="input-icon-r toggle-pw" aria-label="Toggle password">👁</button>
+          </div>
+        </div>
+
+        <!-- Remember / Forgot -->
+        <div class="form-footer">
+          <label class="checkbox-label">
+            <input type="checkbox" />
+            I agree to <a href="#">Terms of Services</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-green btn-sm btn-full">Create Account</button>
+
+      </form>
+
+      <p class="divider-text">
+        Already have an account? <a href="signin.html">Sign in</a>
+      </p>
+    </div>
+
+    <a href="index.html" class="nav-link">← Back to Home</a>
+  </div>
+
+  <script src="js/signin.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

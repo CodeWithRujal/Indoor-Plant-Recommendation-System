@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile – GreenScape</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="user-sign-in.html" class="logo">
+      <div class="logo-icon">
+        <img src="images/logo-icon.png" alt="Logo" />
+      </div>
+      <span class="logo-name">GreenScape</span>
+    </a>
+    <div class="nav-links">
+      <a href="recommendations-signin.html" class="nav-link">Recommendations</a>
+      <a href="dashboard.html"       class="nav-link">Dashboard</a>
+      <a href="user-sign-in.html#about"     class="nav-link">About</a>
+      <a href="feedback-signin.html"        class="nav-link">Feedback</a>
+      <a href="profile.html" class="avatar ring">R</a>
+    
+    </div>
+  </nav>
+
+  <div class="profile-page">
+    <div class="container">
+      <div class="profile-layout">
+
+        <!-- Left column -->
+        <div>
+          <!-- Profile card -->
+          <div class="card profile-card">
+            <div class="profile-avatar">R</div>
+            <div class="profile-name">Rujal</div>
+            <div class="profile-email">rujal@example.com</div>
+            <div class="profile-btns">
+              <a href="query.html" class="btn btn-green btn-sm btn-full">New Search</a>
+              <button class="btn btn-dark btn-sm btn-full" onclick="toggleEdit()">Edit Profile</button>
+              <a href="index.html" class="btn btn-dark btn-sm btn-full text-red">Sign Out</a>
+            </div>
+          </div>
+
+          <!-- Preferences -->
+          <div class="card pref-card">
+            <h3>My Preferences</h3>
+            <div class="pref-list">
+              <div class="pref-item"><span class="pref-key">Light Level</span><span class="pref-val">Indirect</span></div>
+              <div class="pref-item"><span class="pref-key">Care Level</span><span class="pref-val">Low</span></div>
+              <div class="pref-item"><span class="pref-key">Plant Size</span><span class="pref-val">Medium</span></div>
+              <div class="pref-item"><span class="pref-key">Pets</span><span class="pref-val">Yes</span></div>
+              <div class="pref-item"><span class="pref-key">Experience</span><span class="pref-val">Beginner</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+
+          <!-- Edit form (hidden by default) -->
+          <div class="card hidden" id="edit-panel" style="padding:32px;margin-bottom:32px">
+            <h2 style="font-size:22px;font-weight:700;margin-bottom:24px">Edit Profile</h2>
+            <div class="form">
+              <div class="form-group">
+                <label class="form-label" for="p-name">Display Name</label>
+                <input id="p-name" type="text" class="form-input no-icon" value="Rujal" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-email">Email</label>
+                <input id="p-email" type="email" class="form-input no-icon" value="rujal@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-bio">Bio</label>
+                <textarea id="p-bio" class="form-textarea" placeholder="Tell us about yourself and your plant journey..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-dark btn-sm" style="flex:1" onclick="toggleEdit()">Cancel</button>
+                <button class="btn btn-green btn-sm" style="flex:1" onclick="saveEdit()">Save Changes</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved plants -->
+          <div id="view-panel">
+            <div class="section-row">
+              <h2 style="font-size:22px;font-weight:700">Saved Plants</h2>
+              <a href="recommendations-signin.html" class="btn btn-dark btn-sm">Browse More</a>
+            </div>
+
+            <div class="saved-grid">
+              <div class="card plant-card">
+                <div class="plant-card-img grad-1" style="height:112px;font-size:48px">🌿</div>
+                <div class="plant-card-body" style="padding:16px">
+                  <div class="plant-card-top">
+                    <h3 style="font-size:14px">Monstera Deliciosa</h3>
+                    <span class="match-badge">90%</span>
+                  </div>
+                  <div class="plant-actions" style="margin-top:10px">
+                    <button class="btn btn-dark btn-sm" style="flex:1;font-size:12px">Remove</button>
+                    <button class="btn btn-green btn-sm" style="flex:1;font-size:12px">Details</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card plant-card">
+                <div class="plant-card-img grad-2" style="height:112px;font-size:48px">🌵</div>
+                <div class="plant-card-body" style="padding:16px">
+                  <div class="plant-card-top">
+                    <h3 style="font-size:14px">Snake Plant</h3>
+                    <span class="match-badge">95%</span>
+                  </div>
+                  <div class="plant-actions" style="margin-top:10px">
+                    <button class="btn btn-dark btn-sm" style="flex:1;font-size:12px">Remove</button>
+                    <button class="btn btn-green btn-sm" style="flex:1;font-size:12px">Details</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card plant-card">
+                <div class="plant-card-img grad-3" style="height:112px;font-size:48px">🌱</div>
+                <div class="plant-card-body" style="padding:16px">
+                  <div class="plant-card-top">
+                    <h3 style="font-size:14px">ZZ Plant</h3>
+                    <span class="match-badge">92%</span>
+                  </div>
+                  <div class="plant-actions" style="margin-top:10px">
+                    <button class="btn btn-dark btn-sm" style="flex:1;font-size:12px">Remove</button>
+                    <button class="btn btn-green btn-sm" style="flex:1;font-size:12px">Details</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card plant-card">
+                <div class="plant-card-img grad-4" style="height:112px;font-size:48px">🌸</div>
+                <div class="plant-card-body" style="padding:16px">
+                  <div class="plant-card-top">
+                    <h3 style="font-size:14px">Peace Lily</h3>
+                    <span class="match-badge">89%</span>
+                  </div>
+                  <div class="plant-actions" style="margin-top:10px">
+                    <button class="btn btn-dark btn-sm" style="flex:1;font-size:12px">Remove</button>
+                    <button class="btn btn-green btn-sm" style="flex:1;font-size:12px">Details</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity -->
+            <h2 style="font-size:22px;font-weight:700;margin-bottom:16px">Recent Activity</h2>
+            <div class="card activity-list">
+              <div class="activity-item">
+                <div class="activity-left"><span>🔍</span><span>Ran a new plant search</span></div>
+                <span class="activity-time">2 days ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left"><span>💾</span><span>Saved Monstera Deliciosa</span></div>
+                <span class="activity-time">2 days ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left"><span>💾</span><span>Saved Snake Plant</span></div>
+                <span class="activity-time">5 days ago</span>
+              </div>
+              <div class="activity-item">
+                <div class="activity-left"><span>🔍</span><span>Ran a new plant search</span></div>
+                <span class="activity-time">1 week ago</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>

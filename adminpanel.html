@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenScape — Admin Panel</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/user.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="logo">
+            <div class="logo-icon">🌿</div>
+            <div>
+                <div class="logo-text">GreenScape</div>
+                <div class="logo-sub">Admin Panel</div>
+            </div>
+        </div>
+        <a href="signin.html" class="btn btn-green btn-sm">
+            <!-- <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 8h12M2 8l4-4M2 8l4 4"/>
+            </svg> -->
+            Logout
+        </a>
+    </header>
+    
+    <div class="shell">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <button class="tab-btn active" data-tab="plant-data" title="Plants">
+                <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14V7M8 7C8 4 5 2 2 2c0 3 1.5 5 6 5M8 7C8 4 11 2 14 2c0 3-1.5 5-6 5"/></svg>
+                <span class="tab-btn-info">Plants</span>
+            </button>
+            <button class="tab-btn" data-tab="member-data" title="Members">
+                <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+                <span class="tab-btn-info">Members</span>
+            </button>
+            <!-- <div class="nav-icon" title="Analytics">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13l3-5 3 2 3-6 3 3"/></svg>
+            </div>
+            <div class="nav-icon" title="Settings">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41"/></svg>
+            </div> -->
+
+            <div class="flex-1">
+                <a href="#" class="user-info" title="My profile">
+                    <span class="avatar">A</span>
+                    <span class="info">Hi, Admin!</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main">
+            
+            <div class="tab-content active" id="plant-data">
+            
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Plants</div>
+                        <div class="stat-value">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">For Sale</div>
+                        <div class="stat-value">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Air Purifying</div>
+                        <div class="stat-value">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Match Score</div>
+                        <div class="stat-value green">91%</div>
+                    </div>
+                </div>
+                
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="search-wrap">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3.5 3.5"/></svg>
+                        <input class="search-input" type="text" placeholder="Search plants…">
+                    </div>
+                    <button class="add-btn">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+                        Add Plant
+                    </button>
+                </div>
+                
+                <!-- Table -->
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th class="sortable">Plant <span class="sort-arrow">↑</span></th>
+                                <th>Care</th>
+                                <th>Light</th>
+                                <th>Water</th>
+                                <th>Flags</th>
+                                <th>Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                            <tr>
+                                <td><div class="plant-img">🌿</div></td>
+                                <td>
+                                    <div class="plant-name">Calathea</div>
+                                    <div class="plant-latin">Prayer Plant</div>
+                                </td>
+                                <td><span class="badge badge-medium">Medium</span></td>
+                                <td class="cell-text">Medium</td>
+                                <td class="cell-text">Weekly</td>
+                                <td>
+                                    <div class="flags">
+                                        <div class="flag active" title="Air purifying">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V5M6 5C6 3 4 1.5 2 1.5c0 2.5 1 4 4 4M6 5C6 3 8 1.5 10 1.5c0 2.5-1 4-4 4"/></svg>
+                                        </div>
+                                        <div class="flag active" title="For sale">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3l1.5 6h7L11 3M4 3V2a2 2 0 114 0v1"/></svg>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="score-cell">
+                                        <div class="score-bar-bg"><div class="score-bar-fill" style="width:98%"></div></div>
+                                        <span class="score-pct">98%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" title="Edit">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5l2 2-7 7H2.5V9l7-6.5z"/></svg>
+                                        </button>
+                                        <button class="action-btn del" title="Delete">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.8 8h6.4l.8-8"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td><div class="plant-img">🌳</div></td>
+                                <td>
+                                    <div class="plant-name">Fiddle Leaf Fig</div>
+                                    <div class="plant-latin">Ficus Lyrata</div>
+                                </td>
+                                <td><span class="badge badge-medium">Medium</span></td>
+                                <td class="cell-text">Bright</td>
+                                <td class="cell-text">Weekly</td>
+                                <td>
+                                    <div class="flags">
+                                        <div class="flag active" title="Air purifying">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V5M6 5C6 3 4 1.5 2 1.5c0 2.5 1 4 4 4M6 5C6 3 8 1.5 10 1.5c0 2.5-1 4-4 4"/></svg>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="score-cell">
+                                        <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%"></div></div>
+                                        <span class="score-pct">85%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" title="Edit">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5l2 2-7 7H2.5V9l7-6.5z"/></svg>
+                                        </button>
+                                        <button class="action-btn del" title="Delete">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.8 8h6.4l.8-8"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td><div class="plant-img">🌱</div></td>
+                                <td>
+                                    <div class="plant-name">Monstera Deliciosa</div>
+                                    <div class="plant-latin">Swiss Cheese Plant</div>
+                                </td>
+                                <td><span class="badge badge-easy">Easy</span></td>
+                                <td class="cell-text">Medium</td>
+                                <td class="cell-text">Weekly</td>
+                                <td>
+                                    <div class="flags">
+                                        <div class="flag active" title="Air purifying">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V5M6 5C6 3 4 1.5 2 1.5c0 2.5 1 4 4 4M6 5C6 3 8 1.5 10 1.5c0 2.5-1 4-4 4"/></svg>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="score-cell">
+                                        <div class="score-bar-bg"><div class="score-bar-fill" style="width:95%"></div></div>
+                                        <span class="score-pct">95%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" title="Edit">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5l2 2-7 7H2.5V9l7-6.5z"/></svg>
+                                        </button>
+                                        <button class="action-btn del" title="Delete">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.8 8h6.4l.8-8"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td><div class="plant-img">🌺</div></td>
+                                <td>
+                                    <div class="plant-name">Peace Lily</div>
+                                    <div class="plant-latin">Spathiphyllum</div>
+                                </td>
+                                <td><span class="badge badge-easy">Easy</span></td>
+                                <td class="cell-text">Low to Medium</td>
+                                <td class="cell-text">Weekly</td>
+                                <td>
+                                    <div class="flags">
+                                        <div class="flag active" title="Air purifying">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V5M6 5C6 3 4 1.5 2 1.5c0 2.5 1 4 4 4M6 5C6 3 8 1.5 10 1.5c0 2.5-1 4-4 4"/></svg>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="score-cell">
+                                        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%"></div></div>
+                                        <span class="score-pct">90%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" title="Edit">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5l2 2-7 7H2.5V9l7-6.5z"/></svg>
+                                        </button>
+                                        <button class="action-btn del" title="Delete">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.8 8h6.4l.8-8"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td><div class="plant-img">🍃</div></td>
+                                <td>
+                                    <div class="plant-name">Pothos</div>
+                                    <div class="plant-latin">Devil's Ivy</div>
+                                </td>
+                                <td><span class="badge badge-easy" style="background:#0a2e1a;color:#00c46a;font-size:10px;padding:3px 7px;">Very Easy</span></td>
+                                <td class="cell-text">Low to Bright</td>
+                                <td class="cell-text">Weekly</td>
+                                <td>
+                                    <div class="flags">
+                                        <div class="flag active" title="Air purifying">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V5M6 5C6 3 4 1.5 2 1.5c0 2.5 1 4 4 4M6 5C6 3 8 1.5 10 1.5c0 2.5-1 4-4 4"/></svg>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="score-cell">
+                                        <div class="score-bar-bg"><div class="score-bar-fill" style="width:93%"></div></div>
+                                        <span class="score-pct">93%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" title="Edit">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5l2 2-7 7H2.5V9l7-6.5z"/></svg>
+                                        </button>
+                                        <button class="action-btn del" title="Delete">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.8 8h6.4l.8-8"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td><div class="plant-img">🌵</div></td>
+                                <td>
+                                    <div class="plant-name">Snake Plant</div>
+                                    <div class="plant-latin">Sansevieria</div>
+                                </td>
+                                <td><span class="badge badge-easy" style="background:#0a2e1a;color:#00c46a;font-size:10px;padding:3px 7px;">Very Easy</span></td>
+                                <td class="cell-text">Low to Bright</td>
+                                <td class="cell-text">Bi-weekly</td>
+                                <td>
+                                    <div class="flags">
+                                        <div class="flag active" title="Air purifying">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10V5M6 5C6 3 4 1.5 2 1.5c0 2.5 1 4 4 4M6 5C6 3 8 1.5 10 1.5c0 2.5-1 4-4 4"/></svg>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="score-cell">
+                                        <div class="score-bar-bg"><div class="score-bar-fill" style="width:92%"></div></div>
+                                        <span class="score-pct">92%</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" title="Edit">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5l2 2-7 7H2.5V9l7-6.5z"/></svg>
+                                        </button>
+                                        <button class="action-btn del" title="Delete">
+                                            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h10M5 4V2.5h4V4M5.5 6.5v4M8.5 6.5v4M3 4l.8 8h6.4l.8-8"/></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                    <div class="table-footer">6 of 6 plants</div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="member-data">
+                <!-- STATS -->
+                <div class="stats-grid">
+                    
+                    <div class="stat-card green">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <span class="stat-badge">
+                                <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                +12%
+                            </span>
+                        </div>
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    
+                    <div class="stat-card teal">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                            </div>
+                            <span class="stat-badge">
+                                <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                +8%
+                            </span>
+                        </div>
+                        <div class="stat-value">6</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    
+                    <div class="stat-card orange">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="--icon-bg:#f7a94a20;">
+                                <svg viewBox="0 0 24 24" style="color:var(--orange)"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <span class="stat-badge" style="color:var(--orange);background:var(--orange-dim);">
+                                <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                +2
+                            </span>
+                        </div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    
+                    <div class="stat-card red">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="--icon-bg:#e8555520;">
+                                <svg viewBox="0 0 24 24" style="color:var(--red)"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+                            </div>
+                            <span class="stat-badge neg">
+                                <svg viewBox="0 0 24 24" style="transform:scaleY(-1)"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                −1%
+                            </span>
+                        </div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Suspended</div>
+                    </div>
+                    
+                </div>
+                
+                <!-- PANEL -->
+                <div class="panel">
+                    
+                    <!-- Toolbar -->
+                    <div class="toolbar">
+                        <div class="search-wrap">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" placeholder="Search users…" />
+                        </div>
+                        
+                        <div class="filter-tabs">
+                            <button class="filter-tab active">All</button>
+                            <button class="filter-tab">Active</button>
+                            <button class="filter-tab">Suspended</button>
+                            <button class="filter-tab">Pending</button>
+                        </div>
+                        
+                        <button class="btn btn-ghost">
+                            <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                            Filter
+                        </button>
+                        <button class="btn btn-primary">
+                            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Export
+                        </button>
+                    </div>
+                    
+                    <!-- Table -->
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><div class="th-inner">User <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th><div class="th-inner">Joined <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></th>
+                                    <th><div class="th-inner">Last Active <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></th>
+                                    <th><div class="th-inner">Plants <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="avatar" style="background:#3b4a5c;color:#a0b4cc;">OS</div>
+                                            <div>
+                                                <div class="user-name">Oliver Strand</div>
+                                                <div class="user-email">o.strand@hagebruk.no</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge">Member</span></td>
+                                    <td><span class="status-badge pending"><span class="dot"></span>Pending</span></td>
+                                    <td><div class="date-cell">01 Jun 2026</div></td>
+                                    <td><div class="last-active">4d ago</div></td>
+                                    <td>
+                                        <div class="plants-cell">
+                                            <div class="bar-track"><div class="bar-fill low" style="width:5%"></div></div>
+                                            <span class="plants-count">3</span>
+                                        </div>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="avatar" style="background:#3d3010;color:#f7a94a;">KA</div>
+                                            <div>
+                                                <div class="user-name">Kwame Asante</div>
+                                                <div class="user-email">k.asante@greengarden.gh</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge">Member</span></td>
+                                    <td><span class="status-badge pending"><span class="dot"></span>Pending</span></td>
+                                    <td><div class="date-cell">29 May 2026</div></td>
+                                    <td><div class="last-active">7d ago</div></td>
+                                    <td>
+                                        <div class="plants-cell">
+                                            <div class="bar-track"><div class="bar-fill low" style="width:0%"></div></div>
+                                            <span class="plants-count">0</span>
+                                        </div>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="avatar" style="background:#0d2e2e;color:#2dce89;">FD</div>
+                                            <div>
+                                                <div class="user-name">Fatou Diallo</div>
+                                                <div class="user-email">fatou.diallo@nature.sn</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge">Member</span></td>
+                                    <td><span class="status-badge active"><span class="dot"></span>Active</span></td>
+                                    <td><div class="date-cell">20 Jan 2025</div></td>
+                                    <td><div class="last-active">3d ago</div></td>
+                                    <td>
+                                        <div class="plants-cell">
+                                            <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+                                            <span class="plants-count">38</span>
+                                        </div>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="avatar" style="background:#0d2e1c;color:#2dce89;">LS</div>
+                                            <div>
+                                                <div class="user-name">Lena Schreiber</div>
+                                                <div class="user-email">lena.schreiber@pflanzen.de</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge">Member</span></td>
+                                    <td><span class="status-badge active"><span class="dot"></span>Active</span></td>
+                                    <td><div class="date-cell">30 Jul 2024</div></td>
+                                    <td><div class="last-active">Today</div></td>
+                                    <td>
+                                        <div class="plants-cell">
+                                            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+                                            <span class="plants-count">62</span>
+                                        </div>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="avatar" style="background:#1e1040;color:#8b6fdf;">PN</div>
+                                            <div>
+                                                <div class="user-name">Priya Nair</div>
+                                                <div class="user-email">priya.nair@floraemail.in</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge">Member</span></td>
+                                    <td><span class="status-badge active"><span class="dot"></span>Active</span></td>
+                                    <td><div class="date-cell">22 May 2024</div></td>
+                                    <td><div class="last-active">2d ago</div></td>
+                                    <td>
+                                        <div class="plants-cell">
+                                            <div class="bar-track"><div class="bar-fill" style="width:46%"></div></div>
+                                            <span class="plants-count">28</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="more-btn">
+                                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="avatar" style="background:#2a1a1a;color:#7d8ea0;">DV</div>
+                                            <div>
+                                                <div class="user-name">Dmitri Volkov</div>
+                                                <div class="user-email">d.volkov@zeleny.ru</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="role-badge">Member</span></td>
+                                    <td><span class="status-badge suspended"><span class="dot"></span>Suspended</span></td>
+                                    <td><div class="date-cell">17 Apr 2024</div></td>
+                                    <td><div class="last-active">02 Mar 2026</div></td>
+                                    <td>
+                                        <div class="plants-cell">
+                                            <div class="bar-track"><div class="bar-fill low" style="width:25%"></div></div>
+                                            <span class="plants-count">15</span>
+                                        </div>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </main>
+    </div>
+    
+</body>
+  <script src="js/tab.js"></script>
+  <script src="js/user.js"></script>
+  <script src="js/signin.js"></script>
+</html>
